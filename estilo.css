@@ -1,0 +1,44 @@
+/* Contenedor de estrellas */
+.rating {
+  direction: rtl; /* hace que las estrellas funcionen de derecha a izquierda */
+  unicode-bidi: bidi-override; 
+  display: inline-flex;
+  font-size: 2rem; /* tamaño de las estrellas */
+  cursor: pointer;
+}
+
+/* Escondemos los radios/pundos de entrada*/
+.rating input {
+  display: none;
+}
+
+/* Estilos base de las estrellas */
+.rating label {
+  color: #ccc; /* gris apagado */
+  font-size: 2.5rem;
+  padding: 0 5px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Cuando el usuario pasa el mouse */
+.rating label:hover,
+.rating label:hover ~ label {
+  color: gold; /* se iluminan las estrellas */
+}
+
+/* Cuando se selecciona (checked) */
+.rating input:checked ~ label {
+  color: gold; /* quedan encendidas las estrellas seleccionadas */
+}
+
+/* Mensaje de resultado*/
+#resultadoUsuario {
+    width: auto;
+    font-size:1.2rem; 
+    margin-top:10px; 
+    padding:10px; 
+    border:1px solid #003b5b; 
+    border-radius:5px; 
+    background-color:#f0f8ff;
+}

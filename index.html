@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEF-2025</title>
+    <script src="logica_appscript.js"></script>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+
+<body>
+    <!--Coneccion a la base de datos de Google Sheets con metodo POST-->
+    <form id="cuestionario" method="POST"
+        action="https://script.google.com/macros/s/AKfycbwoxWTGcrZYQw7K7csVC0oqs9GjG-cx9UGuaJsPBtHAAcTxgqUCPLhsHRDHdc3-d1bB/exec"
+        onsubmit="return confirmarEnvio()">
+        <main>
+            <!-- SECCIÓN 1 -->
+            <section id="seccion1">
+                <h1>Semana Nacional de Educación Financiera </h1>
+                <h2>BIENVENIDO</h2>
+                <p>Por favor ingresa tus datos para entrar al formulario</p>
+
+                <!--Contenedor para los campos dentro del formulario-->
+                <fieldset>
+                    <legend>INGRESA TUS DATOS</legend>
+
+                    <div>
+                        <label for="nombre">Nombre completo:</label><br>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div>
+                        <label for="correo">Correo electrónico:</label><br>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+
+                    <div>
+                        <label for="genero">Género:</label>
+                        <select id="genero" name="genero" required>
+                            <option value="" disabled selected>Elegir ...</option>
+                            <option value="Hombre">Hombre</option>
+                            <option value="Mujer">Mujer</option>
+                            <option value="Binario">Binario</option>
+                            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="f_nacimiento" id="f_nacimiento1">Fecha de Nacimiento:</label><br>
+                        <input type="date" id="f_nacimiento" name="f_nacimiento" class="campo-form fecha" required><br>
+                    </div><br>
+
+                    <button type="submit">Entrar</button>
+                </fieldset>
+            </section>
+
+            <hr>
+            <!-- SECCIÓN 2 -->
+            <section id="seccion2">
+                <h2>Cuestionario de clasificacion</h2>
+                <p>Instrucciones:</p>
+                <p>Lee cada afirmación y marca qué tanto te identificas</p>
+                <p>1 = nada, 4 = totalmente</p>
+
+                <!-- Pregunta 1 -->
+                <fieldset>
+                    <legend>1. Cuando me llega dinero extra (mesada, regalo, pago por algún trabajo), pienso en gastarlo
+                        para disfrutarlo.</legend>
+                    <div class="rating">
+                        <input type="radio" id="p1-4" name="pregunta1" value="4" required>
+                        <label for="p1-4" title="Muy Cierto">★</label>
+
+                        <input type="radio" id="p1-3" name="pregunta1" value="3">
+                        <label for="p1-3" title="Cierto">★</label>
+
+                        <input type="radio" id="p1-2" name="pregunta1" value="2">
+                        <label for="p1-2" title="Poco Cierto">★</label>
+
+                        <input type="radio" id="p1-1" name="pregunta1" value="1">
+                        <label for="p1-1" title="Nada Cierto">★</label>
+                    </div>
+                </fieldset>
+                <br>
+
+                <!-- Pregunta 2 -->
+                <fieldset>
+                    <legend>2. Revisar mis ahorros o pensar en cómo me ayudará en el futuro (desde comprar algo que
+                        quiero hasta ahorrar para mi retiro) es algo que hago seguido.</legend>
+                    <div class="rating">
+                        <input type="radio" id="p2-4" name="pregunta2" value="4" required>
+                        <label for="p2-4" title="Muy Cierto">★</label>
+
+                        <input type="radio" id="p2-3" name="pregunta2" value="3">
+                        <label for="p2-3" title="Cierto">★</label>
+
+                        <input type="radio" id="p2-2" name="pregunta2" value="2">
+                        <label for="p2-2" title="Poco Cierto">★</label>
+
+                        <input type="radio" id="p2-1" name="pregunta2" value="1">
+                        <label for="p2-1" title="Nada Cierto">★</label>
+                    </div>
+                </fieldset>
+                <br>
+
+                <!-- Pregunta 3 -->
+                <fieldset>
+                    <legend>3. Suelo organizar mis gastos (mesada, salidas, compras) con un plan o presupuesto.</legend>
+                    <div class="rating">
+                        <input type="radio" id="p3-4" name="pregunta3" value="4" required>
+                        <label for="p3-4" title="Muy Cierto">★</label>
+
+                        <input type="radio" id="p3-3" name="pregunta3" value="3">
+                        <label for="p3-3" title="Cierto">★</label>
+
+                        <input type="radio" id="p3-2" name="pregunta3" value="2">
+                        <label for="p3-2" title="Poco Cierto">★</label>
+
+                        <input type="radio" id="p3-1" name="pregunta3" value="1">
+                        <label for="p3-1" title="Nada Cierto">★</label>
+                    </div>
+                </fieldset>
+                <br>
+
+                <!-- Pregunta 4 -->
+                <fieldset>
+                    <legend>4. Creo que ahorrar es la clave para tener tranquilidad y cumplir mis metas en el futuro.
+                    </legend>
+                    <div class="rating">
+                        <input type="radio" id="p4-4" name="pregunta4" value="4" required>
+                        <label for="p4-4" title="Muy Cierto">★</label>
+
+                        <input type="radio" id="p4-3" name="pregunta4" value="3">
+                        <label for="p4-3" title="Cierto">★</label>
+
+                        <input type="radio" id="p4-2" name="pregunta4" value="2">
+                        <label for="p4-2" title="Poco Cierto">★</label>
+
+                        <input type="radio" id="p4-1" name="pregunta4" value="1">
+                        <label for="p4-1" title="Nada Cierto">★</label>
+                    </div>
+                </fieldset>
+                <br>
+
+                <!-- Pregunta 5 -->
+                <fieldset>
+                    <legend>5. Cuando alguien me habla de mi futuro financiero (desde mis metas cercanas hasta mi
+                        retiro), me siento motivad@.</legend>
+                    <div class="rating">
+                        <input type="radio" id="p5-4" name="pregunta5" value="4" required>
+                        <label for="p5-4" title="Muy Cierto">★</label>
+
+                        <input type="radio" id="p5-3" name="pregunta5" value="3">
+                        <label for="p5-3" title="Cierto">★</label>
+
+                        <input type="radio" id="p5-2" name="pregunta5" value="2">
+                        <label for="p5-2" title="Poco Cierto">★</label>
+
+                        <input type="radio" id="p5-1" name="pregunta5" value="1">
+                        <label for="p5-1" title="Nada Cierto">★</label>
+                    </div>
+                </fieldset><br>
+
+                <!-- Input oculto para total-->
+                <input type="hidden" name="total_puntaje" id="total_puntaje">
+
+
+                <button type="submit">Enviar</button>
+            </section>
+
+            <hr>
+            <!--SECCIÓN 3-->
+            <section id="seccion3">
+                <h2>RESULTADOS</h2>
+                    <div id="resultadoUsuario"></div>
+            </section>
+        </main>
+    </form>
+</body>
+</html>
